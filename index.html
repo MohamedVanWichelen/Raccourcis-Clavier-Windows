@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raccourcis Clavier Windows</title>
+    <style>
+        * {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg,
+                #ffffff,
+                #ffeef3,
+                #f5ebe3);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .category-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .category-title {
+            color: #d84a8a;
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ffeef3;
+            padding-bottom: 10px;
+        }
+
+        .shortcut {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .shortcut:last-child {
+            border-bottom: none;
+        }
+
+        .shortcut-name {
+            color: #333;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .shortcut-keys {
+            background: linear-gradient(135deg, #ffeef3, #f5ebe3);
+            color: #d84a8a;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9em;
+            white-space: nowrap;
+            margin-left: 15px;
+        }
+
+        .key {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 4px 8px;
+            margin: 0 2px;
+            display: inline-block;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-title {
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .category-title:hover {
+            color: #c93875;
+        }
+
+        .toggle-icon {
+            display: inline-block;
+            transition: transform 0.3s ease;
+            font-size: 1.2em;
+        }
+
+        .toggle-icon.collapsed {
+            transform: rotate(-90deg);
+        }
+
+        .shortcuts-container {
+            max-height: 1000px;
+            overflow: hidden;
+            transition: max-height 0.3s ease, opacity 0.3s ease;
+            opacity: 1;
+        }
+
+        .shortcuts-container.collapsed {
+            max-height: 0;
+            opacity: 0;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .categories {
+                grid-template-columns: 1fr;
+            }
+
+            .shortcut {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .shortcut-keys {
+                margin-left: 0;
+                margin-top: 8px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⌨️ Raccourcis Clavier Windows</h1>
+        <p class="subtitle">Les raccourcis essentiels pour une productivité maximale</p>
+
+        <div class="categories">
+            <!-- Raccourcis Généraux -->
+            <div class="category-card">
+                <div class="category-title" onclick="toggleCategory(this)">
+                    <span>🎯 Raccourcis Généraux</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="shortcuts-container">
+                    <div class="shortcut">
+                        <span class="shortcut-name">Copier</span>
+                        <span class="shortcut-keys"><span class="key">Ctrl</span> + <span class="key">C</span></span>
+                    </div>
+                    <div class="shortcut">
+                        <span class="shortcut-name">Coller</span>
+                        <span class="shortcut-keys"><span class="key">Ctrl</span> + <span class="key">V</span></span>
+                    </div>
+                    <div class="shortcut">
+                        <span class="shortcut-name">Couper</span>
+                        <span class="shortcut-keys"><span class="key">Ctrl</span> + <span class="key">X</span></span>
+                    </div>
+                    <div class="shortcut">
+                        <span class="shortcut-name">Annuler</span>
+                        <span class="shortcut-keys"><span class="key">Ctrl</span> + <span class="key">Z</span></span>
+                    </div>
+                    <div class="shortcut">
+                        <span class="shortcut-name">Refaire</span>
+                        <span class="shortcut-keys"><span class="key">Ctrl</span> + <span class="key">Y</span></span>
+                    </div>
+                    <div class="shortcut">
+                        <span class="shortcut-name">Sélectionner tout</span>
+                        <span class="shortcut-keys"><span class="key">Ctrl</span> + <span class="key">A</span></span>
+                    </div>
+                    <div class="shortcut">
+                        <span class="shortcut-name">Trouver</span>
+                        <span class="shortcut-keys"><span class="key">Ctrl</span> + <span class="key">F</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gestion des Fenêtres -->
+            <div class="category-card">
+                <div class="category-title" onclick="toggleCategory(this)">
+                    <span>🪟 Gestion des Fenêtres</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="shortcuts-container">
+                    <div class="shortcut">
+                        <span class="shortcut-name">Ouvrir Tâches récentes</span>
+                        <span class="shortcut-keys"><span class="key">Win</span> + <span class="key">Tab</span></span>
+                    </div>
+                    <div class="shortcut">
+                        <span class="shortcut-name">Fermer l'application</span>
+                        <span class="shortcut-keys"><span class="key">Alt</span> + <span class="key">F4</span></span>
+                    </div>
+                    <div class="shortcut">
+                        <span class="shortcut-name">Agrandir fenêtre</span>
+                        <span class="shortcut-keys"><span class="key">Win</span> + <span class="key">↑</span></span>
+                    </div>
+                    <div class="shortcut">
+                        <span class="shortcut-name">Réduire fenêtre</span>
+                        <span class="shortcut-keys"><span class="key">Win</span> + <span class="key">↓</span></span>
+                    </div>
+                    <div class="shortcut">
+                        <span class="shortcut-name">Fenêtre à gauche</span>
+                        <span class="shortcut-keys"><span class="key">Win</span> + <span class="key">←</span></span>
+                    </div>
+                    <div class="shortcut">
+                        <span class="shortcut-name">Fenêtre à droite</span>
+                        <span class="shortcut-keys"><span class="key">Win</span> + <span class="key">→</span></span>
+                    </div>
+                    <div class="shortcut">
+                        <span class="shortcut-name">Masquer tous les bureaux</span>
+                        <span class="shortcut-keys"><span class="key">Win</span> + <span class="key">D</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bureau Virtuel -->
+            <div class="category-card">
+                <div class="category-title" onclick="toggleCategory(this)">
+                    <span>🖥️ Bureau Virtuel</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="shortcuts-container">
+                    <div class="shortcut">
+                        <span class="shortcut-name">Créer nouveau bureau</span>
+                        <span class="shortcut-keys"><span class="key">Win</span> + <span class="key">Ctrl</span> + <span class="key">D</span></span>
+                    </div>
+                    <div class="shortcut">
+                        <span class="shortcut-name">Fermer bureau actuel</span>
+                        <span class="shortcut-keys"><span class="key">Win</span> + <span class="key">Ctrl</span> + <span class="key">F4</span></span>
+                    </div>
+                    <div class="shortcut">
+                        <span class="shortcut-name">Bureau suivant</span>
+                        <span class="shortcut-keys"><span class="key">Win</span> + <span class="key">Ctrl</span> + <span class="key">→</span></span>
+                    </div>
+                    <div class="shortcut">
+                        <span class="shortcut-name">Bureau précédent</span>
+                        <span class="shortcut-keys"><span class="key">Win</span> + <span class="key">Ctrl</span> + <span class="key">←</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Système et Fichiers -->
+            <div class="category-card">
+                <div class="category-title" onclick="toggleCategory(this)">
+                    <span>📁 Système et Fichiers</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="shortcuts-container">
+                    <div class="shortcut">
+                        <span class="shortcut-name">Ouvrir Explorateur</span>
+                        <span class="shortcut-keys"><span class="key">Win</span> + <span class="key">E</span></span>
+                    </div>
+                    <div class="shortcut">
+                        <span class="shortcut-name">Ouvrir Exécuter</span>
+                        <span class="shortcut-keys"><span class="key">Win</span> + <span class="key">R</span></span>
+                    </div>
+                    <div class="shortcut">
+                        <span class="shortcut-name">Paramètres</span>
+                        <span class="shortcut-keys"><span class="key">Win</span> + <span class="key">I</span></span>
+                    </div>
+                    <div class="shortcut">
+                        <span class="shortcut-name">Gestionnaire des tâches</span>
+                        <span class="shortcut-keys"><span class="key">Ctrl</span> + <span class="key">Maj</span> + <span class="key">Esc</span></span>
+                    </div>
+                    <div class="shortcut">
+                        <span class="shortcut-name">Menu Démarrer</span>
+                        <span class="shortcut-keys"><span class="key">Win</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Capture et Presse-papiers -->
+            <div class="category-card">
+                <div class="category-title" onclick="toggleCategory(this)">
+                    <span>📸 Capture et Presse-papiers</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="shortcuts-container">
+                    <div class="shortcut">
+                        <span class="shortcut-name">Capture d'écran</span>
+                        <span class="shortcut-keys"><span class="key">Win</span> + <span class="key">Maj</span> + <span class="key">S</span></span>
+                    </div>
+                    <div class="shortcut">
+                        <span class="shortcut-name">Capture écran entier</span>
+                        <span class="shortcut-keys"><span class="key">Impr. écran</span></span>
+                    </div>
+                    <div class="shortcut">
+                        <span class="shortcut-name">Copier (capture)</span>
+                        <span class="shortcut-keys"><span class="key">Alt</span> + <span class="key">Impr. écran</span></span>
+                    </div>
+                    <div class="shortcut">
+                        <span class="shortcut-name">Historique presse-papiers</span>
+                        <span class="shortcut-keys"><span class="key">Win</span> + <span class="key">V</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Productivité -->
+            <div class="category-card">
+                <div class="category-title" onclick="toggleCategory(this)">
+                    <span>⚡ Productivité</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="shortcuts-container">
+                    <div class="shortcut">
+                        <span class="shortcut-name">Ouvrir Navigateur</span>
+                        <span class="shortcut-keys"><span class="key">Win</span> + <span class="key">B</span></span>
+                    </div>
+                    <div class="shortcut">
+                        <span class="shortcut-name">Affichage Bureau</span>
+                        <span class="shortcut-keys"><span class="key">Win</span> + <span class="key">,</span></span>
+                    </div>
+                    <div class="shortcut">
+                        <span class="shortcut-name">Plein écran</span>
+                        <span class="shortcut-keys"><span class="key">F11</span></span>
+                    </div>
+                    <div class="shortcut">
+                        <span class="shortcut-name">Actualiser</span>
+                        <span class="shortcut-keys"><span class="key">F5</span></span>
+                    </div>
+                    <div class="shortcut">
+                        <span class="shortcut-name">Onglet précédent</span>
+                        <span class="shortcut-keys"><span class="key">Ctrl</span> + <span class="key">Maj</span> + <span class="key">Tab</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleCategory(titleElement) {
+            const container = titleElement.nextElementSibling;
+            const icon = titleElement.querySelector('.toggle-icon');
+            
+            container.classList.toggle('collapsed');
+            icon.classList.toggle('collapsed');
+        }
+
+        // Initialiser tous les éléments comme repliés au chargement
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.shortcuts-container').forEach(container => {
+                container.classList.add('collapsed');
+            });
+            document.querySelectorAll('.toggle-icon').forEach(icon => {
+                icon.classList.add('collapsed');
+            });
+        });
+    </script>
+</body>
+</html>
